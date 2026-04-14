@@ -1,11 +1,12 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { setToken } from "../api";
+import { useAutenticacao } from "../../hooks/useAutenticacao";
 
-export default function Topbar() {
+export default function BarraNavegacao() {
   const navigate = useNavigate();
+  const { logout } = useAutenticacao();
 
-  const logout = () => {
-    setToken(null);
+  const aoFazerLogout = () => {
+    logout();
     navigate("/login");
   };
 
@@ -19,7 +20,7 @@ export default function Topbar() {
         <NavLink to="/equipamentos">Equipamentos</NavLink>
         <NavLink to="/relatorios">Relatorios</NavLink>
       </nav>
-      <button className="btn btn-ghost" onClick={logout}>Sair</button>
+      <button className="btn btn-ghost topbar-logout" onClick={aoFazerLogout}>Sair</button>
     </header>
   );
 }

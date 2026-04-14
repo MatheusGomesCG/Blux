@@ -1,17 +1,15 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import LoginPage from "./LoginPage";
+import PaginaLogin from "./PaginaLogin";
 
 const mockedNavigate = vi.fn();
+const mockedLogin = vi.fn();
 
-vi.mock("../api", () => ({
-  api: {
-    login: vi.fn(),
-    esqueciSenha: vi.fn(),
-    redefinirSenha: vi.fn()
-  },
-  setToken: vi.fn()
+vi.mock("../../hooks/useAutenticacao", () => ({
+  useAutenticacao: () => ({
+    login: mockedLogin
+  })
 }));
 
 vi.mock("react-router-dom", async () =>
@@ -23,21 +21,21 @@ vi.mock("react-router-dom", async () =>
   };
 });
 
-describe("LoginPage", () =>
+describe("PaginaLogin", () =>
 {
   beforeEach(() =>
   {
     mockedNavigate.mockReset();
+    mockedLogin.mockReset();
   });
 
   it("deve exibir mensagem de erro quando o login falhar", async () =>
   {
-    const { api } = await import("../api");
-    vi.mocked(api.login).mockRejectedValueOnce(new Error("Credenciais invalidas."));
+    mockedLogin.mockRejectedValueOnce(new Error("Credenciais invalidas."));
 
     render(
       <MemoryRouter>
-        <LoginPage />
+        <PaginaLogin />
       </MemoryRouter>
     );
 

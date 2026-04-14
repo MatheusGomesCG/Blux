@@ -1,23 +1,22 @@
 import { useEffect, useState } from "react";
-import { api } from "../api";
-import Button from "../components/Button";
-import Topbar from "../components/Topbar";
-import { Equipamento } from "../types";
+import { apiEquipamentos, apiRelatorios } from "../../api";
+import Botao from "../../components/ui/Button";
+import { Equipamento } from "../../types";
 
-export default function ReportsPage() {
-  const [items, setItems] = useState<Equipamento[]>([]);
+export default function PaginaRelatorios() {
+  const [itens, setItens] = useState<Equipamento[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    api.listarEquipamentos()
-      .then((result) => setItems(result))
+    apiEquipamentos.listarEquipamentos()
+      .then((result) => setItens(result))
       .catch((err) => setError((err as Error).message));
   }, []);
 
-  const download = async () => {
+  const baixarRelatorio = async () => {
     setError(null);
     try {
-      const blob = await api.baixarRelatorio();
+      const blob = await apiRelatorios.baixarRelatorioCsv();
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -30,16 +29,14 @@ export default function ReportsPage() {
   };
 
   return (
-    <div className="app-shell">
-      <Topbar />
-      <main className="container">
+    <main className="container">
         <div className="page-header">
           <div>
             <h2>Relatorio de Equipamentos</h2>
             <p className="subtitle">Baixe em CSV</p>
           </div>
           <div className="actions-row">
-            <Button onClick={download}>Exportar CSV</Button>
+            <Botao onClick={baixarRelatorio}>Exportar CSV</Botao>
           </div>
         </div>
 
@@ -57,7 +54,7 @@ export default function ReportsPage() {
               </tr>
             </thead>
             <tbody>
-              {items.map((item) => (
+              {itens.map((item) => (
                 <tr key={item.id}>
                   <td className="strong">{item.nome}</td>
                   <td>{item.tipo}</td>
@@ -68,9 +65,8 @@ export default function ReportsPage() {
               ))}
             </tbody>
           </table>
-          <div className="table-footer">Total: {items.length} equipamento(s)</div>
+          <div className="table-footer">Total: {itens.length} equipamento(s)</div>
         </div>
-      </main>
-    </div>
+    </main>
   );
 }

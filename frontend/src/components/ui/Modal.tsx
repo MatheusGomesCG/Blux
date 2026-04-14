@@ -5,10 +5,11 @@ interface ModalProps {
   title: string;
   description?: string;
   onClose: () => void;
+  children?: React.ReactNode;
   actions?: React.ReactNode;
 }
 
-export default function Modal({ open, title, description, onClose, actions }: ModalProps) {
+export default function Modal({ open, title, description, onClose, children, actions }: ModalProps) {
   if (!open) return null;
 
   return (
@@ -18,6 +19,7 @@ export default function Modal({ open, title, description, onClose, actions }: Mo
           <h3>{title}</h3>
         </div>
         {description ? <p className="modal-description">{description}</p> : null}
+        {children ? <div className="modal-body">{children}</div> : null}
         <div className="modal-actions">
           {actions}
           <button className="btn btn-ghost" onClick={onClose}>Cancelar</button>

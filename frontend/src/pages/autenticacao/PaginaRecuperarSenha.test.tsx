@@ -1,13 +1,14 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import ForgotPasswordPage from "./ForgotPasswordPage";
+import PaginaRecuperarSenha from "./PaginaRecuperarSenha";
 
-const mockedNavigate = vi.fn();
+const mockedNavigate = vi.hoisted(() => vi.fn());
+const mockedEsqueciSenha = vi.hoisted(() => vi.fn());
 
-vi.mock("../api", () => ({
-  api: {
-    esqueciSenha: vi.fn(),
+vi.mock("../../api", () => ({
+  apiAutenticacao: {
+    esqueciSenha: mockedEsqueciSenha,
     redefinirSenha: vi.fn()
   }
 }));
@@ -20,21 +21,20 @@ vi.mock("react-router-dom", async () => {
   };
 });
 
-describe("ForgotPasswordPage", () => {
+describe("PaginaRecuperarSenha", () => {
   beforeEach(() => {
     mockedNavigate.mockReset();
   });
 
   it("deve preencher o token quando ele for gerado", async () => {
-    const { api } = await import("../api");
-    vi.mocked(api.esqueciSenha).mockResolvedValueOnce({
+    mockedEsqueciSenha.mockResolvedValueOnce({
       token: "token-mockado",
       mensagem: "Token gerado com sucesso."
     });
 
     render(
       <MemoryRouter>
-        <ForgotPasswordPage />
+        <PaginaRecuperarSenha />
       </MemoryRouter>
     );
 

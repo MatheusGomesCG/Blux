@@ -1,24 +1,24 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api, setToken } from "../api";
-import Button from "../components/Button";
-import Input from "../components/Input";
+import { useAutenticacao } from "../../hooks/useAutenticacao";
+import Botao from "../../components/ui/Button";
+import CampoTexto from "../../components/ui/Input";
 
-export default function LoginPage() {
+export default function PaginaLogin() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [senha, setSenha] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const { login } = useAutenticacao();
 
-  const handleLogin = async (event: React.FormEvent) => {
+  const aoFazerLogin = async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
     setLoading(true);
 
     try {
-      const result = await api.login(email, password);
-      setToken(result.token);
+      await login(email, senha);
       navigate("/equipamentos");
     } catch (err) {
       setError((err as Error).message);
@@ -34,8 +34,8 @@ export default function LoginPage() {
         <h1>EquipManager</h1>
         <p>Gestao de Equipamentos</p>
 
-        <form onSubmit={handleLogin} className="auth-form">
-          <Input
+        <form onSubmit={aoFazerLogin} className="auth-form">
+          <CampoTexto
             label="E-mail"
             placeholder="seu@email.com"
             value={email}
@@ -43,18 +43,18 @@ export default function LoginPage() {
             type="email"
             required
           />
-          <Input
+          <CampoTexto
             label="Senha"
             placeholder="••••••••"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            value={senha}
+            onChange={(e) => setSenha(e.target.value)}
             type="password"
             required
           />
           {error ? <div className="alert error">{error}</div> : null}
-          <Button type="submit" disabled={loading}>
+          <Botao type="submit" disabled={loading}>
             {loading ? "Entrando..." : "Entrar"}
-          </Button>
+          </Botao>
         </form>
 
         <button className="auth-link" type="button" onClick={() => navigate("/recuperar-senha")}>

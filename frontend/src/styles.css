@@ -87,6 +87,10 @@ a {
   gap: 24px;
 }
 
+.topbar-logout {
+  margin-left: auto;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -195,9 +199,17 @@ th, td {
   font-weight: 700;
 }
 
+.actions-cell {
+  width: 180px;
+  vertical-align: middle;
+}
+
 .actions {
   display: flex;
-  gap: 8px;
+  gap: 18px;
+  align-items: center;
+  justify-content: flex-start;
+  white-space: nowrap;
 }
 
 .icon-button {
@@ -206,6 +218,10 @@ th, td {
   color: #2d63b3;
   cursor: pointer;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding: 2px 0;
 }
 
 .badge {
@@ -347,6 +363,10 @@ th, td {
 .modal-description {
   color: #6b7a99;
   margin-top: 8px;
+}
+
+.modal-body {
+  margin-top: 12px;
 }
 
 .modal-actions {

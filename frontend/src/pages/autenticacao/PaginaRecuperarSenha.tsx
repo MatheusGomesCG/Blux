@@ -1,26 +1,26 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../api";
-import Button from "../components/Button";
-import Input from "../components/Input";
+import { apiAutenticacao } from "../../api";
+import Botao from "../../components/ui/Button";
+import CampoTexto from "../../components/ui/Input";
 
-export default function ForgotPasswordPage() {
+export default function PaginaRecuperarSenha() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [token, setToken] = useState("");
-  const [newPassword, setNewPassword] = useState("");
+  const [novaSenha, setNovaSenha] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loadingToken, setLoadingToken] = useState(false);
   const [loadingReset, setLoadingReset] = useState(false);
 
-  const handleGenerateToken = async () => {
+  const aoGerarToken = async () => {
     setError(null);
     setMessage(null);
     setLoadingToken(true);
 
     try {
-      const result = await api.esqueciSenha(email);
+      const result = await apiAutenticacao.esqueciSenha(email);
       setToken(result.token);
       setMessage("Token gerado com sucesso. Use o token abaixo para redefinir sua senha.");
     } catch (err) {
@@ -30,14 +30,14 @@ export default function ForgotPasswordPage() {
     }
   };
 
-  const handleReset = async (event: React.FormEvent) => {
+  const aoRedefinirSenha = async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
     setMessage(null);
     setLoadingReset(true);
 
     try {
-      const result = await api.redefinirSenha(email, token, newPassword);
+      const result = await apiAutenticacao.redefinirSenha(email, token, novaSenha);
       setMessage(result.mensagem);
     } catch (err) {
       setError((err as Error).message);
@@ -53,8 +53,8 @@ export default function ForgotPasswordPage() {
         <h1>Recuperar senha</h1>
         <p>Fluxo mockado para geracao de token e redefinicao.</p>
 
-        <form onSubmit={handleReset} className="auth-form">
-          <Input
+        <form onSubmit={aoRedefinirSenha} className="auth-form">
+          <CampoTexto
             label="E-mail"
             placeholder="email@empresa.com"
             value={email}
@@ -62,29 +62,29 @@ export default function ForgotPasswordPage() {
             type="email"
             required
           />
-          <Button type="button" variant="secondary" onClick={handleGenerateToken} disabled={loadingToken || !email}>
+          <Botao type="button" variant="secondary" onClick={aoGerarToken} disabled={loadingToken || !email}>
             {loadingToken ? "Gerando..." : "Gerar token"}
-          </Button>
-          <Input
+          </Botao>
+          <CampoTexto
             label="Token"
             placeholder="token"
             value={token}
             onChange={(e) => setToken(e.target.value)}
             required
           />
-          <Input
+          <CampoTexto
             label="Nova senha"
             placeholder="nova senha"
             type="password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
+            value={novaSenha}
+            onChange={(e) => setNovaSenha(e.target.value)}
             required
           />
           {error ? <div className="alert error">{error}</div> : null}
           {message ? <div className="alert info">{message}</div> : null}
-          <Button type="submit" disabled={loadingReset}>
+          <Botao type="submit" disabled={loadingReset}>
             {loadingReset ? "Redefinindo..." : "Redefinir senha"}
-          </Button>
+          </Botao>
         </form>
 
         <button className="auth-link" type="button" onClick={() => navigate("/login")}>

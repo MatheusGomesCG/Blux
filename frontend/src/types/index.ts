@@ -16,3 +16,9 @@ export interface ListaPaginada<T> {
   totalPaginas: number;
   itens: T[];
 }
+
+export interface LoginResposta {
+  token: string;
+  expiraEm: string;
+  email: string;
+}
