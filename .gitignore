@@ -1,10 +1,49 @@
-**/bin/
-**/obj/
+# Arquivos de build
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Arquivos de usuario e IDE
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.rsuser
+*.sln.docstates
+*.swp
+*.sln.iml
+
+# Logs e resultados de teste
+[Ll]og/
+[Ll]ogs/
+*.log
+TestResults/
+**/TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Cache e arquivos temporarios do dotnet
+.dotnet/
+*.nupkg
+*.snupkg
+
+# Banco local
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend
 **/node_modules/
 **/dist/
 **/*.tsbuildinfo
-.dotnet/
-**/TestResults/
-**/*.db
-**/*.db-shm
-**/*.db-wal
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
