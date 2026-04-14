@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+.dotnet/
+**/TestResults/
+**/*.db
+**/*.db-shm
+**/*.db-wal
